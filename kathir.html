@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Alex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: url('12.jpg') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow-x: hidden;
+            padding: 20px;
+            color: black;
+        }
+
+        /* Top photo */
+        .top-photo {
+            width: 350px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        h1 {
+            font-size: 3em;
+            animation: fadeIn 2s ease;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            animation: fadeIn 3s ease;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+            max-width: 600px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 5px;
+            color: darkgreen;
+            background-color: gold;
+        }
+
+        .btn:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ----------------- Responsive Styles ----------------- */
+        @media (max-width: 1024px) {
+            .top-photo {
+                width: 300px;
+                height: 350px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            p {
+                font-size: 1.2em;
+                max-width: 500px;
+            }
+
+            .btn {
+                padding: 10px 25px;
+                font-size: 0.95em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-photo {
+                width: 250px;
+                height: 300px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            p {
+                font-size: 1.1em;
+                max-width: 400px;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .top-photo {
+                width: 180px;
+                height: 220px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            p {
+                font-size: 1em;
+                max-width: 300px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 10px 0;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Top photo -->
+    <img src="niralya.jpeg" alt="Top Photo" class="top-photo">
+
+    <!-- Middle content -->
+    <h1>🎂🎊🤍 Happy Birthday NIRALYA🎉✨🎈</h1>
+    <p>🎂Happy Birthday, little Powerstar! 😜
+        You’re the reason we all laugh so much (and sometimes hide the snacks 😂).
+        At 8 years old,you’re smarter than Google, louder than Alexa, and cuter than any cartoon character!
+        Have a magical day filled with fun, gifts, and never-ending cake🎂</p>
+
+    <!-- Buttons -->
+    <div>
+        <button class="btn" onclick="backHome()">⬅ Back to Home</button>
+        <button class="btn" id="audioBtn">▶ Play Music</button>
+    </div>
+
+    <!-- Birthday audio -->
+    <audio id="birthdayAudio" loop>
+        <source src="I Wish You Happy Birthday Song Mp3 Ringtone Download Audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Confetti animation
+        const duration = 3 * 1000;
+        const end = Date.now() + duration;
+        (function frame() {
+            confetti({
+                particleCount: 4,
+                startVelocity: 30,
+                spread: 360,
+                ticks: 60,
+                origin: { x: Math.random(), y: Math.random() - 0.2 }
+            });
+            if (Date.now() < end) {
+                requestAnimationFrame(frame);
+            }
+        })();
+
+        function backHome() {
+            window.location.href = "index.html";
+        }
+
+        // Audio play/pause button
+        const audio = document.getElementById('birthdayAudio');
+        const audioBtn = document.getElementById('audioBtn');
+        let isPlaying = false;
+
+        audioBtn.addEventListener('click', () => {
+            if (!isPlaying) {
+                audio.play();
+                audioBtn.textContent = '⏸ Pause Music';
+                isPlaying = true;
+            } else {
+                audio.pause();
+                audioBtn.textContent = '▶ Play Music';
+                isPlaying = false;
+            }
+        });
+    </script>
+
+</body>
+
+</html>
